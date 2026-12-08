@@ -55,3 +55,18 @@ It does not implement hypermedia links or action controls, so it does not reach 
 ### MongoDB setup
 
 Start MongoDB locally (the example URI uses `mongodb://127.0.0.1:27017/swiftparcel`) or create an Atlas cluster and place its connection URI in `backend/.env` as `MONGO_URI`. MongoDB creates the database and collections when the first documents are saved. The schemas use the exact collection names `Customer`, `Hub`, and `Parcel`.
+
+### Task 2 evidence artifacts
+
+- [MyParcels screenshot with API-backed cards, statuses, filter, and booked-parcel cancel control](docs/evidence/task2-my-parcels.png)
+- [Agent panel screenshot](docs/evidence/task2-agent-panel.png)
+- [Network request trace](docs/evidence/task2-agent-network-trace.json) — zero AgentPanel chunk requests on MyParcels, then one chunk request after opening `/agent` with Slow 3G emulation.
+
+For the exam PDF, also capture the **actual DevTools Network tab** under Slow 3G and the terminal's build output. The trace file supports the lazy-loading claim but does not replace a screenshot of the DevTools panel.
+
+For local pickup choices and the exam's three-hub seed, run this once (safe to rerun):
+
+```powershell
+cd backend
+node seedHubs.js
+```
