@@ -1,0 +1,24 @@
+{
+  "measurement": "Local HTTP fetch round-trip timings; Postman desktop is unavailable in this environment.",
+  "cacheTtlSeconds": 60,
+  "missMs": [
+    17.05,
+    17.66,
+    21.24
+  ],
+  "hitMs": [
+    10.62,
+    9.63,
+    12.65
+  ],
+  "averageMissMs": 18.65,
+  "averageHitMs": 10.97,
+  "headerSequence": [
+    "MISS",
+    "HIT",
+    "MISS",
+    "HIT",
+    "MISS",
+    "HIT"
+  ]
+}
