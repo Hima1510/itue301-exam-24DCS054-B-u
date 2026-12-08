@@ -1,7 +1,0 @@
-{
-  "networkProfile": "Slow 3G emulation via CDP: 500ms latency, 500kbps down/up",
-  "beforeOpeningAgentRoute": [],
-  "afterOpeningAgentRoute": [
-    "http://127.0.0.1:4173/assets/AgentPanel-CaKBlA2g.js"
-  ]
-}

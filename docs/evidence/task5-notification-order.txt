@@ -1,4 +1,0 @@
-﻿[CLIENT] POST /api/v1/parcels returned 201 in 53.74ms
-[NOTIFY] start 2026-12-08T09:18:11.407Z trackingId=SP17967214913998598 destination=Pune email=task5-notification-ef0fee95d9484214953a927086b78187@example.test
-[POST] [/api/v1/parcels] [201] [42.00ms]
-[NOTIFY] done 2026-12-08T09:18:13.420Z trackingId=SP17967214913998598
