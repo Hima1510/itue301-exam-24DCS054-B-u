@@ -2,7 +2,41 @@
 
 A React/Vite client for booking courier pickups and tracking SwiftParcel deliveries.
 
-## Frontend setup
+## Run the application
+
+### Requirements
+
+- Node.js and npm
+- A running MongoDB server or Atlas cluster
+
+### 1. Configure the backend
+
+Open a terminal in the repository root and run:
+
+```powershell
+cd backend
+npm ci
+Copy-Item .env.example .env
+# Edit backend/.env and set MONGO_URI and a strong JWT_SECRET.
+npm start
+```
+
+Keep this terminal open. The API listens on `http://localhost:5000` by default. MongoDB must be running before the API starts. For a local MongoDB instance, the example URI is `mongodb://127.0.0.1:27017/swiftparcel`. MongoDB creates the database and collections when documents are first saved.
+
+### 2. Seed the hubs
+
+In a second terminal from the repository root, run this once (it is safe to rerun):
+
+```powershell
+cd backend
+node seedHubs.js
+```
+
+The seed creates or updates three hubs, including one non-operational hub.
+
+### 3. Start the frontend
+
+In a third terminal from the repository root, run:
 
 ```powershell
 cd frontend
@@ -11,7 +45,17 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Set `VITE_API_URL` in `frontend/.env` to the Express API base URL. The client expects the API routes under `/api/v1/`.
+Set `VITE_API_URL` in `frontend/.env` to the API base URL (`http://localhost:5000/api/v1`). Open the local URL printed by Vite. Keep all three services/terminals available while using the app.
+
+For existing installations with dependencies already installed, `npm ci` and copying `.env.example` can be skipped. Never commit real `.env` files. Public registration creates customer accounts; create agent accounts in MongoDB with `role` set to `agent`.
+
+## Richardson Maturity Model
+
+The API reaches **Level 2**. It uses resource-based URIs, HTTP methods to express actions, appropriate status codes, and JSON representations. It does not provide hypermedia links or action controls, so it does not reach Level 3.
+
+## MongoDB setup
+
+Set `MONGO_URI` and `JWT_SECRET` in `backend/.env`, and optionally set `PORT`. The schemas use the exact collection names `Customer`, `Hub`, and `Parcel`.
 
 ## Task 2: bundle size and lazy loading
 
@@ -46,15 +90,6 @@ npm start
 ```
 
 The backend requires a running MongoDB instance. Set `MONGO_URI`, `JWT_SECRET`, and optionally `PORT` in `backend/.env`. Never commit the real `.env` file. Public registration always creates a customer account; create agent accounts directly in the database by setting `role` to `agent`.
-
-### Richardson Maturity Model
-
-The API reaches **Level 2**: resources use distinct URIs, HTTP methods, status codes, and JSON representations.
-It does not implement hypermedia links or action controls, so it does not reach Level 3.
-
-### MongoDB setup
-
-Start MongoDB locally (the example URI uses `mongodb://127.0.0.1:27017/swiftparcel`) or create an Atlas cluster and place its connection URI in `backend/.env` as `MONGO_URI`. MongoDB creates the database and collections when the first documents are saved. The schemas use the exact collection names `Customer`, `Hub`, and `Parcel`.
 
 ### Task 2 evidence artifacts
 
@@ -110,3 +145,17 @@ After a parcel is saved, the API emits `parcel-booked` to a shared `EventEmitter
 - Keeping cache and event state outside the API processes lets any stateless instance serve any request.
 
 The agent-update invalidation check is recorded in [task5-cache-invalidation.json](docs/evidence/task5-cache-invalidation.json): the next GET returned MISS with the changed operational value, followed by HIT.
+
+## Thunder Client evidence workflow
+
+Thunder Client is installed in the VS Code environment. Import [SwiftParcel-Thunder-Client-Collection.postman_collection.json](docs/SwiftParcel-Thunder-Client-Collection.postman_collection.json) from **Thunder Client → Collections → menu → Import**. It uses the Postman Collection 2.1 interchange format, which Thunder Client imports directly; the Postman application is not needed.
+
+Before sending requests, set the collection variables `customerPassword` and `agentPassword`. The customer email is `24dcs054.customer@example.com`; the agent account was created directly in MongoDB as required by the exam. Do not commit either password.
+
+For an individual request, open it in Thunder Client and click **Send**. Avoid running the entire collection at once: some requests depend on tokens and hub/parcel IDs returned by earlier requests. Run **Login customer**, then **GET hubs**; copy an active hub `_id` from its response if collection variables were not populated. Use the returned login `token` as `Authorization: Bearer <token>` for protected parcel requests. A valid booking is `POST http://localhost:5000/api/v1/parcels` and returns 201. To show Task 4 validation, use the same request with `weightKg: 31` and a real active hub ID; it should return 400. To list saved parcels, send `GET http://localhost:5000/api/v1/parcels/my` with the customer token.
+
+For cache screenshots, send `GET http://localhost:5000/api/v1/hubs` twice and capture the response headers: the first request after cache clear is `X-Cache: MISS`, and the next is `X-Cache: HIT`. Restarting the backend clears its in-memory cache; alternatively, an agent's successful `PATCH /api/v1/hubs/:id` invalidates the key. Repeat the invalidation and GET sequence for three timing samples. Keep the backend terminal visible while sending a booking request to capture the request logger output before `[NOTIFY] done`.
+
+The repository already contains the API-backed [MyParcels screenshot](docs/evidence/task2-my-parcels.png), task 4 error JSON, cache timing and invalidation records, and notification log text. For the report, capture the remaining UI screenshots directly in VS Code/Thunder Client, the browser DevTools Network tab under Slow 3G, the build terminal, and MongoDB Compass/Atlas after sending the valid booking request.
+
+See [the Thunder Client screenshot checklist](docs/evidence/THUNDERCLIENT_SCREENSHOTS.md) for collection import and capture steps.
