@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "booked to in-transit accepted",
+    "in-transit to out-for-delivery accepted",
+    "out-for-delivery to delivered accepted",
+    "skipping a status returns 400",
+    "moving backward returns 400",
+    "cancelling a delivered parcel returns 400"
+  ]
+}

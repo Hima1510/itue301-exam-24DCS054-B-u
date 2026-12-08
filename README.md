@@ -70,3 +70,13 @@ For local pickup choices and the exam's three-hub seed, run this once (safe to r
 cd backend
 node seedHubs.js
 ```
+
+## Task 4: MongoDB schemas and parcel business rules
+
+The Mongoose models use the exact collections `Customer`, `Hub`, and `Parcel`, with timestamps and schema validation. Parcel queries use the `{ customerId: 1, createdAt: -1 }` compound index. `node backend/seedHubs.js` inserts or updates three hubs, including one non-operational hub.
+
+Parcel booking checks for an operational origin hub, ignores any client-supplied charge, calculates the charge on the server, and generates a tracking ID. Customer parcel listings are owner-filtered, newest-first, and populate the origin hub name and city. Cancellation is allowed only while booked; agent status changes must advance exactly one step through the delivery flow. Validation, duplicate-key, and invalid ObjectId errors are mapped to structured JSON responses.
+
+Task 4 checks against the connected MongoDB instance confirmed seeded operational states, the 2 kg express charge of 135 despite a forged client charge, the origin hub population, cancellation and status rules, and the parcel compound index. A real schema validation error response is saved at [task4-validation-error.json](docs/evidence/task4-validation-error.json); check results are at [task4-rule-checks.json](docs/evidence/task4-rule-checks.json). Include the 400 response in the exam report; the JSON artifact records its actual status and validation message.
+
+- [Status-flow checks](docs/evidence/task4-status-flow.json) record accepted next steps and rejected skipped/backward transitions.

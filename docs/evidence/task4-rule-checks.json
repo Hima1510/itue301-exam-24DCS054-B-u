@@ -1,0 +1,12 @@
+{
+    "checks":  [
+                   "3 seeded hubs include operational and inactive records",
+                   "weight above 30 kg returns structured 400 validation messages",
+                   "non-operational origin hub rejected",
+                   "2 kg express charge is 135 despite client supplied charge",
+                   "GET my parcels filters customer data and populates origin hub",
+                   "booked parcel cancels; repeat cancel returns 400",
+                   "parcel status transitions were checked separately; see task4-status-flow.json",
+                   "parcel customerId/createdAt compound index exists"
+               ]
+}
